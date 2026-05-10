@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flipkart — India's Online Marketplace</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f1f3f6; color: #212121; }
+
+    /* ── HEADER ── */
+    .fk-header { background: #2874f0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .fk-header-top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; max-width: 1200px; margin: 0 auto; }
+    .fk-logo { display: flex; flex-direction: column; min-width: 80px; cursor: pointer; }
+    .fk-logo span:first-child { color: #fff; font-size: 20px; font-weight: 700; font-style: italic; letter-spacing: -0.5px; }
+    .fk-logo span:last-child { color: #ffe500; font-size: 10px; font-style: italic; }
+    .fk-search { flex: 1; display: flex; background: #fff; border-radius: 2px; overflow: hidden; height: 36px; }
+    .fk-search input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 14px; color: #212121; }
+    .fk-search button { background: #fff; border: none; padding: 0 16px; cursor: pointer; color: #2874f0; display: flex; align-items: center; }
+    .fk-search button i { font-size: 20px; }
+    .fk-nav { display: flex; align-items: center; gap: 4px; }
+    .fk-nav-btn { color: #fff; background: none; border: none; padding: 6px 12px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 5px; white-space: nowrap; border-radius: 2px; }
+    .fk-nav-btn:hover { background: rgba(255,255,255,0.15); }
+    .fk-nav-btn i { font-size: 18px; }
+
+    /* ── CATEGORY BAR ── */
+    .fk-cats { background: #fff; border-bottom: 1px solid #f0f0f0; }
+    .fk-cats-inner { display: flex; align-items: center; justify-content: space-around; max-width: 1200px; margin: 0 auto; padding: 0 20px; overflow-x: auto; gap: 4px; }
+    .fk-cat { display: flex; flex-direction: column; align-items: center; padding: 10px 16px; cursor: pointer; text-decoration: none; color: #212121; min-width: 72px; border-bottom: 2px solid transparent; transition: all 0.15s; }
+    .fk-cat:hover { color: #2874f0; border-bottom-color: #2874f0; }
+    .fk-cat i { font-size: 30px; color: #2874f0; margin-bottom: 6px; }
+    .fk-cat span { font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+    /* ── MAIN LAYOUT ── */
+    .fk-main { max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
+
+    /* ── HERO BANNER ── */
+    .fk-banner { border-radius: 4px; overflow: hidden; margin-bottom: 12px; position: relative; height: 220px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; cursor: pointer; transition: background 0.5s; background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); }
+    .fk-banner-left h2 { color: #fff; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .fk-banner-left p { color: #ffe082; font-size: 14px; margin-bottom: 16px; }
+    .fk-banner-btn { background: #fff; color: #2874f0; border: none; padding: 10px 24px; border-radius: 2px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .fk-banner-right { display: flex; gap: 12px; }
+    .fk-banner-card { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 12px 16px; text-align: center; color: #fff; min-width: 90px; }
+    .fk-banner-card i { font-size: 28px; display: block; margin-bottom: 6px; }
+    .fk-banner-card .price { font-size: 13px; font-weight: 700; color: #ffe500; }
+    .fk-banner-card .label { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+    .fk-banner-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+    .fk-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.2s; }
+    .fk-dot.active { background: #fff; width: 18px; border-radius: 3px; }
+
+    /* ── SECTIONS ── */
+    .fk-section { background: #fff; border-radius: 4px; margin-bottom: 12px; padding: 20px; }
+    .fk-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .fk-section-title { font-size: 20px; font-weight: 700; color: #212121; }
+    .fk-view-all { background: #2874f0; color: #fff; padding: 8px 20px; border-radius: 2px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; text-decoration: none; }
+    .fk-view-all:hover { background: #1a65d6; }
+
+    /* ── PRODUCT GRID ── */
+    .fk-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .fk-product { padding: 16px 10px; text-align: center; cursor: pointer; border-right: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0; transition: box-shadow 0.15s; }
+    .fk-product:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1; position: relative; }
+    .fk-product:nth-child(5n) { border-right: none; }
+    .fk-product .emoji { font-size: 54px; line-height: 1; display: block; margin-bottom: 10px; }
+    .fk-product-name { font-size: 13px; color: #212121; margin-bottom: 4px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fk-product-price { font-size: 14px; font-weight: 700; color: #212121; }
+    .fk-product-disc { font-size: 12px; color: #388e3c; font-weight: 600; }
+    .fk-product-orig { font-size: 12px; color: #878787; text-decoration: line-through; }
+
+    /* ── CATEGORY ICON GRID ── */
+    .fk-cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #f0f0f0; }
+    .fk-cat-item { background: #fff; padding: 24px 16px; text-align: center; cursor: pointer; transition: background 0.15s; }
+    .fk-cat-item:hover { background: #f5f5f5; }
+    .fk-cat-item i { font-size: 36px; color: #2874f0; display: block; margin-bottom: 10px; }
+    .fk-cat-item span { font-size: 13px; font-weight: 600; color: #212121; }
+
+    /* ── OFFER CARDS ── */
+    .fk-offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .fk-offer-card { border-radius: 4px; padding: 18px; cursor: pointer; position: relative; overflow: hidden; }
+    .fk-offer-card.blue { background: #e3f2fd; }
+    .fk-offer-card.orange { background: #fff3e0; }
+    .fk-offer-card.green { background: #e8f5e9; }
+    .fk-offer-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .fk-offer-card.blue h3 { color: #1565c0; }
+    .fk-offer-card.orange h3 { color: #e65100; }
+    .fk-offer-card.green h3 { color: #2e7d32; }
+    .fk-offer-card p { font-size: 12px; color: #555; margin-bottom: 12px; }
+    .fk-offer-tag { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .blue .fk-offer-tag { background: #1565c0; color: #fff; }
+    .orange .fk-offer-tag { background: #e65100; color: #fff; }
+    .green .fk-offer-tag { background: #2e7d32; color: #fff; }
+    .fk-offer-card i.bg-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 52px; opacity: 0.12; }
+
+    /* ── BADGE ── */
+    .badge { display: inline-block; background: #ff6161; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px; margin-left: 6px; vertical-align: middle; }
+
+    /* ── TOAST ── */
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px); background: #212121; color: #fff; padding: 10px 24px; border-radius: 4px; font-size: 14px; opacity: 0; transition: all 0.3s; z-index: 999; white-space: nowrap; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── FOOTER ── */
+    .fk-footer { background: #172337; color: #fff; padding: 40px 20px 20px; margin-top: 12px; }
+    .fk-footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 32px; }
+    .fk-footer-col h4 { font-size: 12px; font-weight: 700; color: #878787; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+    .fk-footer-col a { display: block; color: #d0d0d0; font-size: 13px; margin-bottom: 10px; cursor: pointer; text-decoration: none; }
+    .fk-footer-col a:hover { color: #fff; }
+    .fk-footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; color: #878787; font-size: 12px; max-width: 1200px; margin: 0 auto; }
+
+    ::-webkit-scrollbar { height: 4px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div id="toast"></div>
+
+<!-- ── HEADER ── -->
+<header class="fk-header">
+  <div class="fk-header-top">
+    <div class="fk-logo">
+      <span>Flipkart</span>
+      <span>⭐ Plus ▾</span>
+    </div>
+    <div class="fk-search">
+      <input type="text" placeholder="Search for products, brands and more" id="searchInput" />
+      <button onclick="doSearch()"><i class="ti ti-search"></i></button>
+    </div>
+    <nav class="fk-nav">
+      <button class="fk-nav-btn" onclick="showToast('Please log in to continue')">
+        <i class="ti ti-user"></i> Login
+      </button>
+      <button class="fk-nav-btn">
+        <i class="ti ti-layout-grid"></i> More ▾
+      </button>
+      <button class="fk-nav-btn" onclick="showToast('Cart: ' + cartCount + ' item(s)')">
+        <i class="ti ti-shopping-cart"></i> Cart
+        <span id="cart-badge" style="display:none; background:#ff6161; color:#fff; border-radius:50%; width:18px; height:18px; font-size:11px; display:flex; align-items:center; justify-content:center;"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Category Strip -->
+  <div class="fk-cats">
+    <div class="fk-cats-inner">
+      <a class="fk-cat" href="#"><i class="ti ti-basket"></i><span>Grocery</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-device-mobile"></i><span>Mobiles</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-shirt"></i><span>Fashion</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-device-laptop"></i><span>Electronics</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-sofa"></i><span>Home & Furniture</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-device-tv"></i><span>Appliances</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-plane"></i><span>Flight Bookings</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-gift"></i><span>Beauty & Toys</span></a>
+      <a class="fk-cat" href="#"><i class="ti ti-motorbike"></i><span>Two Wheelers</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="fk-main">
+
+  <!-- Hero Banner -->
+  <div class="fk-banner" id="banner">
+    <div class="fk-banner-left">
+      <h2 id="banner-title">Big Billion Days</h2>
+      <p id="banner-sub">India's Biggest Online Sale · Up to 80% off on everything</p>
+      <button class="fk-banner-btn" onclick="showToast('Sale starting soon! 🎉')">Shop Now →</button>
+    </div>
+    <div class="fk-banner-right">
+      <div class="fk-banner-card">
+        <i class="ti ti-device-mobile"></i>
+        <div class="price">₹6,999</div>
+        <div class="label">Mobiles from</div>
+      </div>
+      <div class="fk-banner-card">
+        <i class="ti ti-shirt"></i>
+        <div class="price">₹199</div>
+        <div class="label">Fashion from</div>
+      </div>
+      <div class="fk-banner-card">
+        <i class="ti ti-device-laptop"></i>
+        <div class="price">₹19,990</div>
+        <div class="label">Laptops from</div>
+      </div>
+    </div>
+    <div class="fk-banner-dots">
+      <div class="fk-dot active" onclick="switchBanner(0)"></div>
+      <div class="fk-dot" onclick="switchBanner(1)"></div>
+      <div class="fk-dot" onclick="switchBanner(2)"></div>
+      <div class="fk-dot" onclick="switchBanner(3)"></div>
+    </div>
+  </div>
+
+  <!-- Offers Row -->
+  <div class="fk-section">
+    <div class="fk-offer-grid">
+      <div class="fk-offer-card blue" onclick="showToast('Bank offer applied! 💳')">
+        <i class="ti ti-credit-card bg-icon"></i>
+        <h3>Bank Offers</h3>
+        <p>10% instant discount on HDFC &amp; SBI cards</p>
+        <span class="fk-offer-tag">Up to ₹1,500 off</span>
+      </div>
+      <div class="fk-offer-card orange" onclick="showToast('Exchange your old device! 🔄')">
+        <i class="ti ti-refresh bg-icon"></i>
+        <h3>Exchange Offer</h3>
+        <p>Get extra value for your old devices</p>
+        <span class="fk-offer-tag">Up to ₹30,000 off</span>
+      </div>
+      <div class="fk-offer-card green" onclick="showToast('No Cost EMI available! 📅')">
+        <i class="ti ti-calendar-due bg-icon"></i>
+        <h3>No Cost EMI</h3>
+        <p>Pay in easy monthly installments with 0% interest</p>
+        <span class="fk-offer-tag">Starting ₹999/month</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Electronics -->
+  <div class="fk-section">
+    <div class="fk-section-header">
+      <span class="fk-section-title">Best of Electronics</span>
+      <a class="fk-view-all" href="#">VIEW ALL <i class="ti ti-arrow-right" style="font-size:14px;"></i></a>
+    </div>
+    <div class="fk-grid" id="electronics-grid"></div>
+  </div>
+
+  <!-- Shop by Category -->
+  <div class="fk-section">
+    <div class="fk-section-header">
+      <span class="fk-section-title">Shop by Category</span>
+    </div>
+    <div class="fk-cat-grid">
+      <div class="fk-cat-item"><i class="ti ti-device-mobile"></i><span>Smartphones</span></div>
+      <div class="fk-cat-item"><i class="ti ti-device-laptop"></i><span>Laptops</span></div>
+      <div class="fk-cat-item"><i class="ti ti-shirt"></i><span>Men's Clothing</span></div>
+      <div class="fk-cat-item"><i class="ti ti-woman"></i><span>Women's Fashion</span></div>
+      <div class="fk-cat-item"><i class="ti ti-sofa"></i><span>Furniture</span></div>
+      <div class="fk-cat-item"><i class="ti ti-device-tv"></i><span>Televisions</span></div>
+      <div class="fk-cat-item"><i class="ti ti-headphones"></i><span>Audio</span></div>
+      <div class="fk-cat-item"><i class="ti ti-camera"></i><span>Cameras</span></div>
+    </div>
+  </div>
+
+  <!-- Top Deals -->
+  <div class="fk-section">
+    <div class="fk-section-header">
+      <span class="fk-section-title">Top Deals <span class="badge">HOT</span></span>
+      <a class="fk-view-all" href="#">VIEW ALL <i class="ti ti-arrow-right" style="font-size:14px;"></i></a>
+    </div>
+    <div class="fk-grid" id="deals-grid"></div>
+  </div>
+
+  <!-- Fashion -->
+  <div class="fk-section">
+    <div class="fk-section-header">
+      <span class="fk-section-title">Fashion Top Picks</span>
+      <a class="fk-view-all" href="#">VIEW ALL <i class="ti ti-arrow-right" style="font-size:14px;"></i></a>
+    </div>
+    <div class="fk-grid" id="fashion-grid"></div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="fk-footer">
+  <div class="fk-footer-inner">
+    <div class="fk-footer-col">
+      <h4>About</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Flipkart Stories</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="fk-footer-col">
+      <h4>Help</h4>
+      <a href="#">Payments</a>
+      <a href="#">Shipping</a>
+      <a href="#">Cancellation &amp; Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Report Infringement</a>
+    </div>
+    <div class="fk-footer-col">
+      <h4>Policy</h4>
+      <a href="#">Return Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Security</a>
+      <a href="#">Privacy</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="fk-footer-col">
+      <h4>Social</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="fk-footer-bottom">
+    © 2007–2025 Flipkart.com — A Walmart Company
+  </div>
+</footer>
+
+<script>
+  /* ── DATA ── */
+  const electronics = [
+    { name: "Samsung Galaxy S24", price: "₹59,999", orig: "₹79,999", disc: "25% off", emoji: "📱" },
+    { name: "Apple iPhone 15",    price: "₹79,900", orig: "₹89,900", disc: "11% off", emoji: "📱" },
+    { name: "boAt Rockerz 450",   price: "₹1,199",  orig: "₹3,990",  disc: "70% off", emoji: "🎧" },
+    { name: 'MI Smart TV 43"',    price: "₹24,999", orig: "₹34,990", disc: "29% off", emoji: "📺" },
+    { name: "Canon EOS M50",      price: "₹44,990", orig: "₹54,990", disc: "18% off", emoji: "📷" },
+  ];
+  const deals = [
+    { name: "Lenovo IdeaPad 5",    price: "₹45,990", orig: "₹65,990", disc: "30% off", emoji: "💻" },
+    { name: "OnePlus Nord CE3",    price: "₹24,999", orig: "₹29,999", disc: "17% off", emoji: "📱" },
+    { name: "JBL Charge 5",        price: "₹9,999",  orig: "₹15,999", disc: "38% off", emoji: "🔊" },
+    { name: "WD 2TB Hard Drive",   price: "₹3,499",  orig: "₹4,999",  disc: "30% off", emoji: "💾" },
+    { name: "Xiaomi Smart Band 8", price: "₹2,499",  orig: "₹3,999",  disc: "38% off", emoji: "⌚" },
+  ];
+  const fashion = [
+    { name: "Men's Casual Shirt",  price: "₹499",  orig: "₹1,499", disc: "67% off", emoji: "👕" },
+    { name: "Women's Kurti",       price: "₹349",  orig: "₹999",   disc: "65% off", emoji: "👗" },
+    { name: "Running Shoes",       price: "₹799",  orig: "₹2,499", disc: "68% off", emoji: "👟" },
+    { name: "Leather Handbag",     price: "₹899",  orig: "₹2,999", disc: "70% off", emoji: "👜" },
+    { name: "Aviator Sunglasses",  price: "₹299",  orig: "₹999",   disc: "70% off", emoji: "🕶️" },
+  ];
+
+  /* ── CART ── */
+  let cartCount = 0;
+  function addToCart(name) {
+    cartCount++;
+    const badge = document.getElementById('cart-badge');
+    badge.style.display = 'flex';
+    badge.textContent = cartCount;
+    showToast('"' + name + '" added to cart 🛒');
+  }
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* ── SEARCH ── */
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) showToast('Searching for: "' + q + '"');
+    else document.getElementById('searchInput').focus();
+  }
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  /* ── RENDER PRODUCT GRID ── */
+  function renderGrid(id, data) {
+    document.getElementById(id).innerHTML = data.map(p => `
+      <div class="fk-product" onclick="addToCart('${p.name.replace(/'/g,"\\'")}')">
+        <span class="emoji">${p.emoji}</span>
+        <div class="fk-product-name">${p.name}</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
+          <span class="fk-product-price">${p.price}</span>
+          <span class="fk-product-orig">${p.orig}</span>
+        </div>
+        <div class="fk-product-disc">${p.disc}</div>
+      </div>
+    `).join('');
+  }
+
+  /* ── BANNER ROTATION ── */
+  const banners = [
+    { bg: 'linear-gradient(135deg,#1a73e8,#0d47a1)', title: 'Big Billion Days',   sub: "India's Biggest Online Sale · Up to 80% off on everything" },
+    { bg: 'linear-gradient(135deg,#c62828,#b71c1c)', title: 'Mobiles Fest',        sub: 'Latest smartphones at unbelievable prices' },
+    { bg: 'linear-gradient(135deg,#1b5e20,#2e7d32)', title: 'Fashion Sale',         sub: 'Trending styles · Up to 70% off on top brands' },
+    { bg: 'linear-gradient(135deg,#4a148c,#6a1b9a)', title: 'Electronics Bonanza', sub: 'Gadgets, appliances & more at lowest prices' },
+  ];
+  let bIdx = 0;
+  function switchBanner(i) {
+    bIdx = i;
+    const b = banners[i];
+    document.getElementById('banner').style.background = b.bg;
+    document.getElementById('banner-title').textContent = b.title;
+    document.getElementById('banner-sub').textContent = b.sub;
+    document.querySelectorAll('.fk-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  }
+  setInterval(() => switchBanner((bIdx + 1) % 4), 4000);
+
+  /* ── INIT ── */
+  renderGrid('electronics-grid', electronics);
+  renderGrid('deals-grid', deals);
+  renderGrid('fashion-grid', fashion);
+</script>
+</body>
+</html>
